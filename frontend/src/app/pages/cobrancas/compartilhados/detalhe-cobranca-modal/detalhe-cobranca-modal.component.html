@@ -1,0 +1,246 @@
+<mat-dialog-content>
+  <mat-dialog-actions>
+    <div class="example-button-container">
+      <button
+        mat-button
+        mat-dialog-close
+        aria-label="fechar detalhes da cobrança"
+      >
+        Fechar
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+  </mat-dialog-actions>
+  <form [formGroup]="debitoForm" class="p-6 space-y-8">
+    <!-- Dados do débito -->
+    <div class="border-2 border-gray-400 rounded-2xl p-6 shadow-xl">
+      <h2 class="text-lg font-semibold mb-4">Dados do débito</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <mat-form-field appearance="fill" class="col-span-2">
+          <mat-label>Origem</mat-label>
+          <input matInput name="origem" formControlName="origem" readonly />
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="col-span-2">
+          <mat-label>Descrição</mat-label>
+          <input matInput formControlName="descricao" readonly />
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+          <mat-label>Valor original</mat-label>
+          <input
+            matInput
+            formControlName="valorGerado"
+            readonly
+            mask="separator.2"
+            thousandSeparator=","
+            decimalMarker="."
+            prefix="R$ "
+          />
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+          <mat-label>Juros e multas</mat-label>
+          <input
+            matInput
+            formControlName="jurosMultas"
+            readonly
+            mask="separator.2"
+            thousandSeparator=","
+            decimalMarker="."
+            prefix="R$ "
+          />
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+          <mat-label>Valor corrigido</mat-label>
+          <input
+            matInput
+            formControlName="valorCorrigido"
+            readonly
+            mask="separator.2"
+            thousandSeparator=","
+            decimalMarker="."
+            prefix="R$ "
+          />
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+          <mat-label>Valor pago</mat-label>
+          <input
+            matInput
+            formControlName="valorPago"
+            readonly
+            mask="separator.2"
+            thousandSeparator=","
+            decimalMarker="."
+            prefix="R$ "
+          />
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+          <mat-label>Saldo devedor atualizado</mat-label>
+          <input
+            matInput
+            formControlName="saldoDevedorAtualizado"
+            readonly
+            mask="separator.2"
+            thousandSeparator=","
+            decimalMarker="."
+            prefix="R$ "
+          />
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+          <mat-label>Data de vencimento</mat-label>
+          <input
+            matInput
+            [matDatepicker]="dataVencimento"
+            formControlName="dataVencimento"
+            readonly
+          />
+          <mat-datepicker #dataVencimento></mat-datepicker>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+          <mat-label>Data de prescrição</mat-label>
+          <input
+            matInput
+            [matDatepicker]="dataPrescricao"
+            formControlName="dataPrescricao"
+            readonly
+          />
+          <mat-datepicker #dataPrescricao></mat-datepicker>
+        </mat-form-field>
+      </div>
+    </div>
+
+    <!-- Dados do processo -->
+    <div class="border-2 border-gray-400 rounded-2xl p-6 shadow-xl">
+      <h2 class="text-lg font-semibold mb-4">Dados do processo</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <mat-form-field appearance="fill">
+          <mat-label>Processo Detran-DF</mat-label>
+          <input
+            matInput
+            formControlName="numeroProcessoCobrancaDetran"
+            readonly
+          />
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+          <mat-label>Processo-SEI</mat-label>
+          <input matInput formControlName="processoSei" readonly />
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="col-span-2">
+          <mat-label>Processo judicial</mat-label>
+          <input matInput formControlName="processoJudicial" readonly />
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+          <mat-label>Orgão Gerador</mat-label>
+          <input matInput formControlName="orgaoGerador" readonly />
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+          <mat-label>Cadastrado em</mat-label>
+          <input
+            matInput
+            [matDatepicker]="dataHoraCriacao"
+            formControlName="dataHoraCriacao"
+            readonly
+          />
+          <mat-datepicker #dataHoraCriacao></mat-datepicker>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+          <mat-label>Tipo de pasta</mat-label>
+          <input matInput formControlName="tipoPasta" readonly />
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+          <mat-label>Pasta</mat-label>
+          <input matInput formControlName="pasta" readonly />
+        </mat-form-field>
+      </div>
+    </div>
+
+    <!-- Dados do contrituinte -->
+    <div class="border-2 border-gray-400 rounded-2xl p-6 shadow-xl">
+      <h2 class="text-lg font-semibold mb-4">Dados do devedor</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <mat-form-field appearance="fill" class="col-span-2">
+          <mat-label>Nome</mat-label>
+          <input matInput formControlName="nomeContribuinte" readonly />
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="col-span-1">
+          <mat-label>CPF/CNPJ</mat-label>
+          <input
+            matInput
+            formControlName="cpfCNPJContribuinte"
+            mask="000.000.000-00||00.000.000/0000-00"
+            readonly
+          />
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="col-span-2">
+          <mat-label>Endereço</mat-label>
+          <input matInput formControlName="enderecoContribuinte" readonly />
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="col-span-1">
+          <mat-label>CEP</mat-label>
+          <input
+            matInput
+            formControlName="cepContribuinte"
+            mask="00.000-000"
+            readonly
+          />
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="col-span-2">
+          <mat-label>E-mail</mat-label>
+          <input matInput formControlName="emailContribuinte" readonly />
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="col-span-1">
+          <mat-label>Telefone</mat-label>
+          <input
+            matInput
+            mask="(00) 00000-0000"
+            formControlName="telefoneContribuinte"
+            readonly
+          />
+        </mat-form-field>
+      </div>
+    </div>
+
+    <!-- Dados do veiculo -->
+    <div class="border-2 border-gray-400 rounded-2xl p-6 shadow-xl">
+      <h2 class="text-lg font-semibold mb-4">Dados do veículo</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-4">
+        <mat-form-field appearance="fill">
+          <mat-label>Chassi</mat-label>
+          <input matInput formControlName="chassi" readonly />
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+          <mat-label>Placa</mat-label>
+          <input matInput formControlName="placa" readonly />
+        </mat-form-field>
+      </div>
+    </div>
+  </form>
+</mat-dialog-content>
+<mat-dialog-actions>
+  <button
+    mat-flat-button
+    mat-dialog-close
+    color="primary"
+    class="!rounded-md !h-[3rem] !text-base !ml-5"
+  >
+    Enviar
+  </button>
+</mat-dialog-actions>

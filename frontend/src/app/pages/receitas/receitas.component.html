@@ -1,0 +1,37 @@
+<div class="flex flex-col gap-4">
+  <mat-form-field appearance="outline" class="w-full">
+    <input
+      matInput
+      placeholder="Digite filtro (ex: CPF: 12345678900)"
+      [ngModel]="inputBusca()"
+      (ngModelChange)="inputBusca.set($event)"
+      (keyup.enter)="adicionarFiltro(inputBusca())"
+      [matAutocomplete]="auto"
+    />
+    <mat-autocomplete #auto="matAutocomplete">
+      <mat-option
+        hideSingleSelectionIndicator
+        *ngFor="let campo of filtrosDisponiveis"
+        [value]="campo + ': '"
+      >
+        {{ campo }}
+      </mat-option>
+    </mat-autocomplete>
+  </mat-form-field>
+
+  <mat-chip-listbox class="flex flex-wrap gap-2">
+    <mat-chip-option
+      *ngFor="let filtro of filtros(); let i = index"
+      [selectable]="false"
+      [removable]="true"
+      (removed)="removerFiltro(i)"
+      color="primary"
+      selected
+    >
+      {{ filtro.campo }}: {{ filtro.valor }}
+      <button matChipRemove>
+        <mat-icon>cancel</mat-icon>
+      </button>
+    </mat-chip-option>
+  </mat-chip-listbox>
+</div>

@@ -1,0 +1,44 @@
+.breadcrumb {
+  display: block;
+  margin: 0;
+  padding: 0;
+
+  li {
+    list-style: none;
+    float: left;
+
+    &:not(:first-child):before {
+      content: ">";
+      padding: 0 8px;
+      color: theme("colors.gray.400");
+    }
+  }
+}
+
+.breadcrumb-bar {
+  position: relative;
+  width: 100%;
+
+  .breadcrumb {
+    padding: 0 1rem;
+    overflow: hidden;
+    margin-top: 0.5rem;
+
+    li {
+      line-height: 40px;
+
+      &:not(:first-child):before {
+        padding: 0 8px;
+      }
+
+      a {
+        font-weight: 400;
+        font-size: 1rem;
+      }
+    }
+  }
+}
+
+.active-route {
+  color: var(--primary-color);
+}

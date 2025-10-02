@@ -1,0 +1,25 @@
+<div class="h-[90%] bg-azul-menu">
+  <div class="h-[100px] flex items-center justify-center mb-[1rem]">
+    <img class="pl-5" src="/sigofi.png" alt="Logo Sigofi" />
+  </div>
+  <mat-nav-list>
+    @for (item of menuItems; track item.label) {
+    <app-menu-item [item]="item" [collapsed]="false" />
+    }
+  </mat-nav-list>
+</div>
+<div
+  class="h-[10%] bg-azul-menu flex justify-center items-center gap-3 border-t border-gray-200"
+>
+  <img
+    class="rounded-full ml-[1.5rem]"
+    [width]="profilePicSize()"
+    [height]="profilePicSize()"
+    src="/profile-pic.jpg"
+    alt="Zoaib Khan"
+  />
+  <p class="text-branco">Zoaib Khan</p>
+  <button class="flex-1" mat-icon-button aria-label="sair da aplicação">
+    <mat-icon class="text-branco">logout</mat-icon>
+  </button>
+</div>

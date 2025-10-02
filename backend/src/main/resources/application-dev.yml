@@ -1,0 +1,15 @@
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+spring:
+  flyway:
+    user: ${POSTGRES_USER}
+    password: ${POSTGRES_PASSWORD}
+    url: jdbc:postgresql://${POSTGRES_URL}/${POSTGRES_DB}
+    enabled: true
+    schemas: credito
+    default-schema: credito
+    create-schemas: true

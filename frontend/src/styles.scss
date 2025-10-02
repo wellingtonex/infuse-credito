@@ -1,0 +1,56 @@
+/* You can add global styles to this file, and also import other style files */
+// @import "tailwindcss";
+@use "sass:map";
+@use "@angular/material" as mat;
+@include mat.core();
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary-color: #2a70e2;
+  --mat-sys-on-primary: #fff;
+  --mat-sys-primary: #2a70e2;
+  --mat-sys-background: #e9edf2;
+  --branco: #ffffff;
+  --azul-menu: #111725;
+  --mat-toolbar-container-background-color: #e9edf2;
+
+  --cobranca-administrativa: #aaf9f4;
+  --aviso-cobranca: #9be1ff;
+  --notificado: #cfccff;
+  --inscrito-divida-ativa: #ffadcb;
+  --parcelado: #f5c8ff;
+  --primeiro-reparcelamento: #f5c8ff;
+  --segundo-reparcelamento: #f5c8ff;
+  --protestado: #ffb7b7;
+  --executado: #ffc5a2;
+  --quitado: #b7ffaa;
+  --prescrito: #f2073e;
+  --suspenso: #f2073e;
+  --abstencao: #f2073e;
+  --excluido: #f2073e;
+  --baixa-manual: #f2073e;
+  --cancelado: #f2073e;
+
+  @include mat.select-overrides(
+    (
+      panel-background-color: var(--branco),
+    )
+  );
+}
+
+html,
+body {
+  height: 100%;
+  font-family: "Roboto", sans-serif;
+}
+
+body {
+  margin: 0;
+}
+
+.mat-calendar {
+  background-color: var(--branco);
+}

@@ -1,0 +1,40 @@
+@use "@angular/material" as mat;
+
+:host * {
+  transition: all 500ms ease-in-out;
+}
+
+.menu-item {
+  border-left: 5px solid;
+  border-left-color: rgba(0, 0, 0, 0);
+
+  @include mat.list-overrides(
+    (
+      active-indicator-shape: 0px,
+      active-indicator-color: rgba(0, 0, 0, 0.05),
+      list-item-one-line-container-height: 56px,
+      list-item-hover-label-text-color: var(--primary-color),
+      list-item-focus-label-text-color: var(--primary-color),
+      list-item-label-text-color: #fff,
+      list-item-hover-leading-icon-color: var(--primary-color),
+    )
+  );
+}
+
+.selected-menu-item {
+  border-left-color: var(--primary-color);
+
+  @include mat.list-overrides(
+    (
+      list-item-leading-icon-color: var(--primary-color),
+      list-item-hover-leading-icon-color: var(--primary-color),
+      list-item-label-text-color: var(--primary-color),
+      list-item-focus-label-text-color: var(--primary-color),
+      list-item-hover-label-text-color: var(--primary-color),
+    )
+  );
+}
+
+.menu-item {
+  --mdc-list-list-item-one-line-container-height: 37px;
+}

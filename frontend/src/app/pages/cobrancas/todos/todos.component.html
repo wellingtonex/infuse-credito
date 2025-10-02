@@ -1,0 +1,44 @@
+<app-painel titulo="Consultar cobrança" variant="branco">
+  <app-filtro-cobranca
+    [(filtrosAdicionados)]="filtrosAdicionados"
+    (consulta)="consultar()"
+  ></app-filtro-cobranca>
+</app-painel>
+<app-painel titulo="Debitos" variant="branco">
+  <app-datatable-cobranca
+    [cobrancaPage]="cobrancaPage"
+    (refresh)="refresh($event)"
+    (openDetail)="openDetail($event)"
+    [(actionSelecionada)]="actionSelecionada"
+    [(cobrancasSelecionadas)]="cobrancasSelecionadas"
+  ></app-datatable-cobranca>
+</app-painel>
+
+@switch (this.actionSelecionada()) { @case
+(CobrancaActionsEnum.BAIXAR_RELATORIO_DEBITOS) {
+<app-painel variant="cinza" class="flex flex-row-reverse items-center gap-4">
+  <button mat-flat-button color="primary" class="!h-[3rem] !text-base">
+    Baixar Relatorio
+    <mat-icon>arrow_forward</mat-icon>
+  </button>
+</app-painel>
+} @case (CobrancaActionsEnum.ENVIAR_AVISO_COBRANCA) {
+<app-painel variant="cinza" class="flex flex-row-reverse items-center gap-4">
+  <button
+    mat-flat-button
+    (click)="enviarAvisoCobranca()"
+    color="primary"
+    class="!h-[3rem] !text-base"
+  >
+    Enviar
+    <mat-icon>arrow_forward</mat-icon>
+  </button>
+</app-painel>
+} @case (CobrancaActionsEnum.INSCREVER_DIVIDA_ATIVA) {
+<app-painel variant="cinza" class="flex flex-row-reverse items-center gap-4">
+  <button mat-flat-button color="primary" class="!h-[3rem] !text-base">
+    Continuar
+    <mat-icon>arrow_forward</mat-icon>
+  </button>
+</app-painel>
+} }

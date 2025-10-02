@@ -1,0 +1,54 @@
+spring:
+  application:
+    name: credito
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+  datasource:
+    url: jdbc:postgresql://${POSTGRES_URL}/${POSTGRES_DB}
+    username: ${POSTGRES_USER}
+    password: ${POSTGRES_PASSWORD}
+    hikari:
+      auto-commit: false
+      connection-timeout: 250 # � uma configura��o em milliseconds. O ideal � manter baixo para que estoure timeout logo e n�o prenda as threads.
+      max-lifetime: 600000 # Tempo m�ximo que uma conex�o pode ficar aberta (10 min) - security.
+      maximum-pool-size: 20 # Mantemos at� no m�x 20 conex�es com o banco de dados. O ideal � manter baixo mesmo, pois � algo custoso para o banco gerenciar. https://github.com/brettwooldridge/HikariCP/wiki/About-Pool-Sizing
+      minimum-idle: 10
+      pool-name: master
+    driverClassName: org.postgresql.Driver
+  jpa:
+    open-in-view: false
+    show-sql: true
+    hibernate:
+      ddl-auto: none
+      naming:
+#        implicit-strategy: org.hibernate.boot.model.naming.ImplicitNamingStrategyLegacyJpaImpl
+        physical-strategy: org.hibernate.boot.model.naming.CamelCaseToUnderscoresNamingStrategy
+    properties:
+      "[hibernate.default_schema]": credito
+      "[hibernate.dialect]": org.hibernate.dialect.PostgreSQLDialect
+      "[hibernate.generate_statistics]": false
+      "[hibernate.connection.provider_disables_autocommit]": true
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+  mail:
+    host: sandbox.smtp.mailtrap.io
+    port: 2525
+    username: c2fb56b36f72c0
+    password: ce4a04cf8f0b94
+    protocol: smtp
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+  thymeleaf:
+    prefix: classpath:/templates/
+    suffix: .html
+    mode: HTML
+    encoding: UTF-8
+
+  flyway:
+    enabled: false
+    validate-on-migrate: false

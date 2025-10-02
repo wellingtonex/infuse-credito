@@ -1,0 +1,15 @@
+<div class="container-dynamic">
+  <div class="breadcrumb-bar">
+    <ul class="breadcrumb">
+      <li *ngFor="let part of routeParts">
+        <a
+          class="text-gray-400"
+          routerLinkActive="active-route"
+          [routerLinkActiveOptions]="{ exact: true }"
+          routerLink="/{{ part.url }}"
+          >{{ part.breadcrumb }}</a
+        >
+      </li>
+    </ul>
+  </div>
+</div>

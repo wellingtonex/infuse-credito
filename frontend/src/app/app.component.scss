@@ -1,0 +1,20 @@
+@use "@angular/material" as mat;
+
+mat-sidenav-container {
+  height: 100vh;
+}
+
+mat-sidenav-content,
+mat-sidenav {
+  transition: all 500ms ease-in-out;
+}
+
+mat-sidenav {
+  @include mat.sidenav-overrides(
+    (
+      container-divider-color: rgba(0, 0, 0, 0.1),
+      container-shape: 0px,
+      container-background-color: white,
+    )
+  );
+}
