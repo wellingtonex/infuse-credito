@@ -1,60 +1,69 @@
 networks:
-  credito_net:
+  infuse-credito_net:
     driver: bridge
 
 volumes:
   postgres_credito_data:
 
 services:
-  postgres:
-    container_name: credito_postgres
-    image: postgres:14
-    environment:
-      POSTGRES_USER: admin
-      POSTGRES_PASSWORD: admin
-      POSTGRES_DB: credito
-    ports:
-      - "5432:5432"
-    volumes:
-      - postgres_credito_data:/var/lib/postgresql/data
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U admin -d credito"]
-      interval: 10s
-      timeout: 10s
-      retries: 3
-    networks:
-      - credito_net
-
-  # sigofi-cobranca-app:
-  #   container_name: sigofi_cobranca_app
-  #   build:
-  #     context: .              # Caminho onde está o Dockerfile (pasta atual)
-  #     dockerfile: Dockerfile  # Nome do Dockerfile (padrão é 'Dockerfile', mas está aqui por clareza)
-  #   depends_on:
-  #     postgres:
-  #       condition: service_healthy
+  # credito_postgres:
+  #   container_name: credito_postgres
+  #   image: postgres:14
+  #   environment:
+  #     POSTGRES_USER: admin
+  #     POSTGRES_PASSWORD: admin
+  #     POSTGRES_DB: credito
   #   ports:
-  #     - "8080:8080"
-  #   env_file:
-  #     - .env
-  #   networks:
-  #     - sigo_cobranca_net
+  #     - "5432:5432"
+  #   volumes:
+  #     - postgres_credito_data:/var/lib/postgresql/data
   #   healthcheck:
-  #     test: ["CMD", "wget", "--spider", "-q", "http://localhost:8080/actuator/health"]
-  #     interval: 15s
-  #     timeout: 5s
-  #     retries: 5
-  #     start_period: 20s
-
-  # sigofi-frontend:
-  #   container_name: sigofi_frontend
-  #   build:
-  #     context: ../../Detran-df-SIGOFI-Cobranca-Frontend/frontend
-  #     dockerfile: Dockerfile
-  #   ports:
-  #     - "4200:80"
-  #   depends_on:
-  #     sigofi-cobranca-app:
-  #       condition: service_healthy
+  #     test: ["CMD-SHELL", "pg_isready -U admin -d credito"]
+  #     interval: 10s
+  #     timeout: 10s
+  #     retries: 3
   #   networks:
-  #     - sigo_cobranca_net
+  #     - infuse-credito_net
+
+  infuse-credito-api:
+    container_name: infuse-credito-api
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    # depends_on:
+    #   credito_postgres:
+    #     condition: service_healthy
+    ports:
+      - "8080:8080"
+    env_file:
+      - .env
+    networks:
+      - infuse-credito_net
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "wget",
+          "--spider",
+          "-q",
+          "http://localhost:8080/api/actuator/health",
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  infuse-credito-app:
+    container_name: infuse-credito-app
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "4200:80"
+    depends_on:
+      infuse-credito-api:
+        condition: service_healthy
+    networks:
+      - infuse-credito_net

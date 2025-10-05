@@ -1,5 +1,5 @@
 # Etapa de build (com Maven) usando Eclipse Temurin
-FROM eclipse-temurin:17-jdk-alpine as build
+FROM eclipse-temurin:21-alpine as build
 
 # Instala Maven
 RUN apk add --no-cache maven
@@ -15,7 +15,7 @@ COPY src ./src
 RUN mvn clean package -DskipTests
 
 # Etapa de runtime (somente JRE) usando Temurin JRE Alpine
-FROM eclipse-temurin:17-jre-alpine
+FROM eclipse-temurin:21-jre-alpine
 
 WORKDIR /app
 
