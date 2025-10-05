@@ -1,9 +1,11 @@
 package com.infuse.credito.core.usecase;
 
+import com.infuse.credito.core.domain.CreditoLog;
 import com.infuse.credito.core.domain.Credito;
 import com.infuse.credito.core.domain.FiltroCredito;
 import com.infuse.credito.core.domain.Paginacao;
 import com.infuse.credito.core.gateway.CreditoGateway;
+import com.infuse.credito.core.gateway.LogGateway;
 import lombok.RequiredArgsConstructor;
 import org.springframework.cloud.stream.function.StreamBridge;
 import org.springframework.stereotype.Service;
@@ -19,18 +21,18 @@ import java.util.logging.Level;
 public class ListaCreditoUseCase {
 
     private final CreditoGateway creditoGateway;
-    private final StreamBridge streamBridge;
+    private final LogGateway logGateway;
 
 
     public Paginacao<Credito> execute(final FiltroCredito filtro, final String ordeandoPor, final String direcaoOrdem, int pagina, int tamanho) {
         Paginacao<Credito> paginaCredito = creditoGateway.list(filtro, ordeandoPor, direcaoOrdem, pagina, tamanho);
         String logMessage = "Consulta de Credito por %s realizada com sucesso".formatted(StringUtils.hasText(filtro.getNumeroCredito()) ? "numeroCredito" : "numeroNfse");
-        ConsultaCreditoLog log = ConsultaCreditoLog.builder().level(Level.INFO.getName())
+        CreditoLog log = CreditoLog.builder().level(Level.INFO.getName())
                 .dataHora(LocalDateTime.now())
                 .currelationid(UUID.randomUUID())
                 .log(logMessage)
                 .build();
-        streamBridge.send("produceMessage-out-0", log);
+        logGateway.send(log);
         return paginaCredito;
     }
 }

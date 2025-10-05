@@ -33,7 +33,7 @@ services:
     extra_hosts:
       - "host.docker.internal:host-gateway"
     depends_on:
-      - kafka
+      - kafka-credito
     ports:
       - "8080:8080"
     env_file:
@@ -79,9 +79,9 @@ services:
     networks:
       - infuse-credito_net
 
-  kafka:
+  kafka-credito:
     image: confluentinc/cp-kafka:7.4.1
-    container_name: kafka
+    container_name: kafka-credito
     restart: always # Boa prática
     ports:
       - "9092:9092" # Porta para sua máquina host se conectar (ex: Spring Boot app fora do Docker)
@@ -90,7 +90,7 @@ services:
       KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
       # *** MODIFICAÇÕES AQUI ***
       KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:29092,PLAINTEXT_HOST://0.0.0.0:9092
-      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:29092,PLAINTEXT_HOST://localhost:9092
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka-credito:29092,PLAINTEXT_HOST://kafka-credito:9092
       KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
       # *** FIM DAS MODIFICAÇÕES ***
       KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
@@ -108,12 +108,12 @@ services:
     container_name: kafka-ui
     restart: always # Boa prática
     depends_on:
-      - kafka
+      - kafka-credito
     ports:
       - "8082:8080"
     environment:
       KAFKA_CLUSTERS_0_NAME: local
-      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:29092 # *** AGORA SE CONECTA À PORTA INTERNA DO KAFKA ***
+      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka-credito:29092 # *** AGORA SE CONECTA À PORTA INTERNA DO KAFKA ***
       KAFKA_CLUSTERS_0_ZOOKEEPER: zookeeper:2181
       KAFKA_CLUSTERS_0_READONLY: "false" # É bom colocar o booleano como string no Docker Compose
     networks:

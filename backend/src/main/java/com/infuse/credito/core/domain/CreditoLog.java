@@ -1,4 +1,4 @@
-package com.infuse.credito.core.usecase;
+package com.infuse.credito.core.domain;
 
 import lombok.Builder;
 import lombok.Getter;
@@ -10,7 +10,7 @@ import java.util.UUID;
 @Getter
 @Setter
 @Builder
-public class ConsultaCreditoLog {
+public class CreditoLog {
     private UUID currelationid;
     private String log;
     private String level;
