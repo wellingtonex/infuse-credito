@@ -5,7 +5,7 @@ import com.infuse.credito.core.domain.FiltroCredito;
 import com.infuse.credito.core.domain.Paginacao;
 import com.infuse.credito.core.gateway.CreditoGateway;
 import com.infuse.credito.dataprovider.database.entity.CreditoEntity;
-import com.infuse.credito.dataprovider.database.mapper.CobrancaMapper;
+import com.infuse.credito.dataprovider.database.mapper.CreditoMapper;
 import com.infuse.credito.dataprovider.database.repository.CreditoRepository;
 import jakarta.persistence.criteria.Predicate;
 import org.springframework.data.domain.Page;
@@ -24,11 +24,11 @@ import java.util.List;
 public class CreditoDBGateway implements CreditoGateway {
 
     private final CreditoRepository repository;
-    private final CobrancaMapper cobrancaMapper;
+    private final CreditoMapper creditoMapper;
 
-    public CreditoDBGateway(CreditoRepository repository, CobrancaMapper cobrancaMapper) {
+    public CreditoDBGateway(CreditoRepository repository, CreditoMapper creditoMapper) {
         this.repository = repository;
-        this.cobrancaMapper = cobrancaMapper;
+        this.creditoMapper = creditoMapper;
     }
 
     @Override
@@ -40,7 +40,7 @@ public class CreditoDBGateway implements CreditoGateway {
                 pages.getNumber(),
                 pages.getSize(),
                 pages.getTotalElements(),
-                pages.map(cobrancaMapper::toDomain).toList()
+                pages.map(creditoMapper::toDomain).toList()
         );
     }
 

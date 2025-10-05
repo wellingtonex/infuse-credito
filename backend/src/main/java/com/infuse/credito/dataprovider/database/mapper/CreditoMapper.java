@@ -7,7 +7,7 @@ import org.mapstruct.Mapper;
 import java.util.List;
 
 @Mapper
-public interface CobrancaMapper {
+public interface CreditoMapper {
 
     Credito toDomain(CreditoEntity entity);
 
