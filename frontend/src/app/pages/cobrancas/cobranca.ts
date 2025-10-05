@@ -10,80 +10,32 @@ export interface FiltroCobranca {
   valor: string;
   mascara: string;
   placeholder: string;
-  dataInicioPrescricao?: Date;
-  dataFinalPrescricao?: Date;
 }
 
-export interface CobrancaPage {
+export interface CreditoPage {
   pagina: number;
   tamanho: number;
   total: number;
-  conteudo: Cobranca[];
+  conteudo: Credito[];
 }
 
-export interface Cobranca {
+export interface Credito {
   id: number;
-  dataHoraCriacao: Date;
-  dataHoraAlteracao: Date;
-  usuarioCriacao: string;
-  usuarioAlteracao: string;
-  situacao: string;
-  status: StatusCobranca;
-  processo: Processo;
-  veiculo: Veiculo;
-  debito: Debito;
-}
-
-export interface Debito {
-  id: number;
-  origem: string;
-  descricao: string;
-  valorGerado: number;
-  juros: number;
-  multa: number;
-  desconto: number;
-  valorPago: number;
-  dataVencimento: Date;
-  dataPrescricao: Date;
-}
-
-export interface Processo {
-  id: number;
-  numeroProcessoCobrancaDetran: string;
-  processoSei: string;
-  numeroLoteLeilao: string;
-  processoJudicial: string;
-  orgaoGerador: string;
-  situacaoAtual: string;
-  tipoPasta: string;
-  pasta: string;
-  dataHoraCriacao: Date;
-  dataHoraAlteracao: Date;
+  numeroCredito: string;
+  numeroNfse: string;
+  dataConstituicao: Date;
+  valorIssqn: number;
+  tipoCredito: string;
+  simplesNacional: boolean;
+  aliquota: number;
+  valorFaturado: number;
+  valorDeducao: number;
+  veicbaseCalculoulo: number;
 }
 
 export interface StatusCobranca {
   nome: StatusCobrancaEnum;
   label: string;
-}
-
-export interface Veiculo {
-  id: number;
-  contribuinte: Contribuinte;
-  placa: string;
-  chassi: string;
-  renavam: string;
-  marca: string;
-  modelo: string;
-  anoFabricacao: number;
-  anoModelo: number;
-}
-
-export interface Contribuinte {
-  id: number;
-  nome: string;
-  dataNascimento: Date;
-  cpfCnpj: string;
-  tipoPessoa: string;
 }
 
 export enum StatusCobrancaEnum {
@@ -103,11 +55,4 @@ export enum StatusCobrancaEnum {
   EXCLUIDO,
   BAIXA_MANUAL,
   CANCELADO,
-}
-
-export enum CobrancaActionsEnum {
-  ACOES_DISPONIVEIS = 'Ações disponiveis',
-  BAIXAR_RELATORIO_DEBITOS = 'Baixar relatório de débitos',
-  ENVIAR_AVISO_COBRANCA = 'Enviar aviso de cobrança',
-  INSCREVER_DIVIDA_ATIVA = 'Inscrever em dívida ativa',
 }

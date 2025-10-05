@@ -52,3 +52,6 @@ spring:
   flyway:
     enabled: false
     validate-on-migrate: false
+  mvc:
+    servlet:
+      path: /api

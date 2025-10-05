@@ -19,7 +19,7 @@ public interface CreditoController {
             @RequestParam(defaultValue = "0") final int pagina,
             @RequestParam(defaultValue = "10") final int tamanho);
 
-    @GetMapping("/creditos/{numeroCredito")
+    @GetMapping("/creditos/{numeroCredito}")
     Paginacao<CreditoOutput> consultaPorNumeroCredito(
             @PathVariable("numeroCredito") final String numeroCredito,
             @RequestParam(defaultValue = "id") final String ordenadoPor,

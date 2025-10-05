@@ -1,49 +1,17 @@
-<div class="flex items-center gap-3 my-4">
-  <mat-chip-listbox class="flex flex-wrap gap-2">
-    @for (filtro of filtrosAdicionados(); track filtro.nome) {
-    <mat-chip-option
-      [selectable]="false"
-      [removable]="true"
-      (removed)="removerFiltro(filtro.nome)"
-      color="primary"
-      selected
-    >
-      @if(filtro.nome === DATA_INICIO_PRESCRICAO || filtro.nome ===
-      DATA_FIM_PRESCRICAO ) {
-      {{ filtro.label }}: {{ filtro.valor | date : "shortDate" }}
-      } @else {
-      {{ filtro.label }}: {{ filtro.valor }}
-      }
-      <button matChipRemove>
-        <mat-icon>cancel</mat-icon>
-      </button>
-    </mat-chip-option>
-    }
-  </mat-chip-listbox>
-</div>
-
 <form #filtroForm="ngForm" class="flex flex-col gap-4">
   <div class="flex items-center gap-3">
-    <button
-      mat-icon-button
-      (click)="addFiltro()"
-      [disabled]="!filtroForm.valid"
-    >
-      <mat-icon>add</mat-icon>
-    </button>
     <mat-form-field appearance="outline" class="w-1/5 mb-[-1.25em]">
       <mat-select
         hideSingleSelectionIndicator
         [(value)]="nomeFiltroSelecionado"
       >
-        <mat-option value="">Categoria de busca</mat-option>
+        <mat-option value="">Selecione</mat-option>
         @for (filtro of todosFiltrosPossiveis; track filtro.nome) {
         <mat-option [value]="filtro.nome">{{ filtro.label }}</mat-option>
         }
       </mat-select>
     </mat-form-field>
 
-    @if (filtroSelecionado().nome !== PRESCRICAO_DEBITO) {
     <mat-form-field appearance="outline" class="w-2/5 mb-[-1.25em]">
       <mat-icon matPrefix>search</mat-icon>
       <input
@@ -54,6 +22,7 @@
         [disabled]="campoBuscaDisabled()"
         name="valor"
         (keydown.enter)="consultar(filtroForm)"
+        required="true"
       />
       @if (filtroSelecionado().valor) {
       <button
@@ -66,38 +35,9 @@
       </button>
       }
     </mat-form-field>
-    } @else {
-    <mat-form-field class="w-1/5 mb-[-1.25em]" appearance="outline">
-      <mat-date-range-input [rangePicker]="picker">
-        <input
-          matStartDate
-          [(ngModel)]="filtroSelecionado().dataInicioPrescricao"
-          name="dataInicioPrescricao"
-          placeholder="Data inicio"
-        />
-        <input
-          matEndDate
-          [(ngModel)]="filtroSelecionado().dataFinalPrescricao"
-          name="dataFinalPrescricao"
-          placeholder="Data fim"
-        />
-      </mat-date-range-input>
-      <mat-datepicker-toggle
-        matIconSuffix
-        [for]="picker"
-      ></mat-datepicker-toggle>
-      <mat-date-range-picker #picker></mat-date-range-picker>
-
-      @if (filtroForm?.controls?.['dataInicioPrescricao']?.invalid) {
-      <mat-error>Data inicio inválida</mat-error>
-      } @if (filtroForm?.controls?.['dataFinalPrescricao']?.invalid) {
-      <mat-error>Data fim inválida</mat-error>
-      }
-    </mat-form-field>
-    }
 
     <button
-      [disabled]="filtroForm?.invalid"
+      [disabled]="filtroForm?.invalid || !!!filtroSelecionado().valor"
       mat-flat-button
       color="primary"
       (click)="consultar(filtroForm)"

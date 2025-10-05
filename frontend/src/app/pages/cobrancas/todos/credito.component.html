@@ -1,0 +1,12 @@
+<app-painel titulo="Consultar creditos constituídos" variant="branco">
+  <app-filtro-cobranca
+    [(filtroSelecionado)]="filtroCobranca"
+    (consulta)="consultar()"
+  ></app-filtro-cobranca>
+</app-painel>
+<app-painel titulo="Creditos constituídos" variant="branco">
+  <app-datatable-cobranca
+    [creditoPage]="creditoPage"
+    (refresh)="refresh($event)"
+  ></app-datatable-cobranca>
+</app-painel>
