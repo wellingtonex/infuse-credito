@@ -1,24 +1,15 @@
-import {
-  CommonModule,
-  CurrencyPipe,
-  DatePipe,
-  KeyValuePipe,
-} from "@angular/common";
-import { Component, computed, input, model, output } from "@angular/core";
+import { CommonModule, CurrencyPipe, DatePipe } from "@angular/common";
+import { Component, computed, input, output } from "@angular/core";
 import { MatDatepickerModule } from "@angular/material/datepicker";
 import { MatPaginatorModule, PageEvent } from "@angular/material/paginator";
 import { MatSortModule, Sort } from "@angular/material/sort";
 import { MatTableModule } from "@angular/material/table";
 import { MatIconModule } from "@angular/material/icon";
-import {
-  MatCheckboxChange,
-  MatCheckboxModule,
-} from "@angular/material/checkbox";
-import { CpfCnpjPipe } from "../../../../compartilhados/cpf-cnpj.pipe";
-import { StatusCobrancaDirective } from "../status-cobranca.directive";
-import { Credito, CreditoPage } from "../../cobranca";
+import { MatCheckboxModule } from "@angular/material/checkbox";
+import { BoleanPipe } from "../../../../compartilhados/bolean.pipe";
+
+import { CreditoPage } from "../../cobranca";
 import { DataTableEvent } from "../../../../compartilhados/datatable-event";
-import { SelectionModel } from "@angular/cdk/collections";
 import { MatSelectModule } from "@angular/material/select";
 
 const COLUMN_SELECT = "select";
@@ -33,8 +24,7 @@ const COLUMN_SELECT = "select";
     MatSortModule,
     DatePipe,
     CurrencyPipe,
-    StatusCobrancaDirective,
-    CpfCnpjPipe,
+    BoleanPipe,
     MatIconModule,
     MatCheckboxModule,
     MatSelectModule,
