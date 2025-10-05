@@ -6,7 +6,6 @@ import lombok.Setter;
 
 import java.time.LocalDateTime;
 import java.util.UUID;
-import java.util.logging.Level;
 
 @Getter
 @Setter

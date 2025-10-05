@@ -5,7 +5,6 @@ import com.infuse.credito.core.domain.FiltroCredito;
 import com.infuse.credito.core.domain.Paginacao;
 import com.infuse.credito.core.gateway.CreditoGateway;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.cloud.stream.function.StreamBridge;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
