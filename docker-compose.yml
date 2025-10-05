@@ -32,9 +32,8 @@ services:
       dockerfile: Dockerfile
     extra_hosts:
       - "host.docker.internal:host-gateway"
-    # depends_on:
-    #   credito_postgres:
-    #     condition: service_healthy
+    depends_on:
+      - kafka
     ports:
       - "8080:8080"
     env_file:

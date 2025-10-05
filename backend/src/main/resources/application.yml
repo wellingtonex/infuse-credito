@@ -31,23 +31,16 @@ spring:
       "[hibernate.generate_statistics]": false
       "[hibernate.connection.provider_disables_autocommit]": true
     database-platform: org.hibernate.dialect.PostgreSQLDialect
-  mail:
-    host: sandbox.smtp.mailtrap.io
-    port: 2525
-    username: c2fb56b36f72c0
-    password: ce4a04cf8f0b94
-    protocol: smtp
-    properties:
-      mail:
-        smtp:
-          auth: true
-          starttls:
-            enable: true
-  thymeleaf:
-    prefix: classpath:/templates/
-    suffix: .html
-    mode: HTML
-    encoding: UTF-8
+
+  cloud:
+    stream:
+      bindings:
+        produceMessage-out-0:
+          destination: consulta-credito-log
+      kafka:
+        binder:
+          brokers: ${KAKA_BROKERS}
+
 
   flyway:
     enabled: false
