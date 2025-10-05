@@ -3,7 +3,7 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "sigofi-cobranca": {
+    "infuse-credito": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -17,7 +17,7 @@
         "build": {
           "builder": "@angular-devkit/build-angular:application",
           "options": {
-            "outputPath": "dist/sigofi-cobranca",
+            "outputPath": "dist/infuse-credito",
             "index": "src/index.html",
             "browser": "src/main.ts",
             "polyfills": ["zone.js"],
@@ -70,10 +70,10 @@
           "builder": "@angular-devkit/build-angular:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "sigofi-cobranca:build:production"
+              "buildTarget": "infuse-credito:build:production"
             },
             "development": {
-              "buildTarget": "sigofi-cobranca:build:development"
+              "buildTarget": "infuse-credito:build:development"
             }
           },
           "defaultConfiguration": "development"

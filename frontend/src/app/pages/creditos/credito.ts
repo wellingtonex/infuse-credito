@@ -1,10 +1,10 @@
-export interface FiltroCobrancaRequest {
+export interface FiltroCreditoRequest {
   nome: string;
   label: string;
   valor: any;
 }
 
-export interface FiltroCobranca {
+export interface FiltroCredito {
   nome: string;
   label: string;
   valor: string;
@@ -31,28 +31,4 @@ export interface Credito {
   valorFaturado: number;
   valorDeducao: number;
   veicbaseCalculoulo: number;
-}
-
-export interface StatusCobranca {
-  nome: StatusCobrancaEnum;
-  label: string;
-}
-
-export enum StatusCobrancaEnum {
-  COBRANCA_ADMINISTRATIVA,
-  AVISO_COBRANCA,
-  NOTIFICADO,
-  INSCRITO_DIVIDA_ATIVA,
-  PARCELADO,
-  PRIMEIRO_REPARCELAMENTO,
-  SEGUNDO_REPARCELAMENTO,
-  PROTESTADO,
-  EXECUTADO,
-  QUITADO,
-  PRESCRITO,
-  SUSPENSO,
-  ABSTENCAO,
-  EXCLUIDO,
-  BAIXA_MANUAL,
-  CANCELADO,
 }

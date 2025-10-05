@@ -20,7 +20,7 @@ FROM nginx:1.28.0-alpine
 RUN rm -rf /usr/share/nginx/html/*
 
 # Copy built Angular files
-COPY --from=builder /usr/src/app/dist/sigofi-cobranca/browser /usr/share/nginx/html
+COPY --from=builder /usr/src/app/dist/infuse-credito/browser /usr/share/nginx/html
 
 # Copy custom nginx config
 COPY nginx.conf /etc/nginx/nginx.conf

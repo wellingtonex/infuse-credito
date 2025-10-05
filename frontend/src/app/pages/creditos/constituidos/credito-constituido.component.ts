@@ -1,40 +1,37 @@
-import { FiltroCobranca, StatusCobrancaEnum } from "../cobranca";
-import { Component, inject, OnInit, model, effect } from "@angular/core";
-import { Credito, CreditoPage, FiltroCobrancaRequest } from "../cobranca";
+import { FiltroCredito } from "../credito";
+import { Component, inject, OnInit, model } from "@angular/core";
+import { CreditoPage } from "../credito";
 import { CommonModule } from "@angular/common";
 import { PainelComponent } from "../../../compartilhados/painel/painel.component";
-import { CobrancaService } from "../cobranca.service";
+import { CreditoService } from "../credito.service";
 import { PageEvent } from "@angular/material/paginator";
 import { Sort } from "@angular/material/sort";
-import { Observable } from "rxjs";
-import { FiltroCobrancaComponent } from "../compartilhados/filtro-cobranca/filtro-cobranca.component";
-import { DatatableCobrancaComponent } from "../compartilhados/datatable-cobranca/datatable-cobranca.component";
+import { FiltroCreditoComponent } from "../compartilhados/filtro-credito/filtro-credito.component";
+import { DatatableCreditoComponent } from "../compartilhados/datatable-credito/datatable-credito.component";
 import { DataTableEvent } from "../../../compartilhados/datatable-event";
-import { MatDialog, MatDialogRef } from "@angular/material/dialog";
 import { MatButtonModule } from "@angular/material/button";
 import { MatIconModule } from "@angular/material/icon";
 import { environment } from "../../../../environments/environment";
 import { Paginacao } from "../../../compartilhados/paginacao";
-import { SelectionModel } from "@angular/cdk/collections";
 import { filtroVazio } from "../filtros";
 
 @Component({
-  selector: "app-todos",
+  selector: "app-credito-constituidos",
   imports: [
     CommonModule,
     PainelComponent,
-    FiltroCobrancaComponent,
-    DatatableCobrancaComponent,
+    FiltroCreditoComponent,
+    DatatableCreditoComponent,
     MatButtonModule,
     MatIconModule,
   ],
-  templateUrl: "./credito.component.html",
-  styleUrl: "./credito.component.scss",
+  templateUrl: "./credito-constituido.component.html",
+  styleUrl: "./credito-constituido.component.scss",
 })
-export class CreditoComponent implements OnInit {
-  private readonly cobrancaService = inject(CobrancaService);
+export class CreditoConstituidoComponent implements OnInit {
+  private readonly creditoService = inject(CreditoService);
 
-  filtroCobranca = model<FiltroCobranca>(filtroVazio);
+  filtroCredito = model<FiltroCredito>(filtroVazio);
 
   creditoPage: CreditoPage = {
     conteudo: [],
@@ -65,11 +62,11 @@ export class CreditoComponent implements OnInit {
       datatabeleEvent.sort.active,
       datatabeleEvent.sort.direction
     );
-    this.cobrancaService
-      .listarDebitos(this.filtroCobranca(), pagincao)
-      .subscribe((cobrancaPage: CreditoPage) => {
-        console.log("Resultado:", cobrancaPage);
-        this.creditoPage = cobrancaPage;
+    this.creditoService
+      .listarDebitos(this.filtroCredito(), pagincao)
+      .subscribe((creditoPage: CreditoPage) => {
+        console.log("Resultado:", creditoPage);
+        this.creditoPage = creditoPage;
       });
   }
 }

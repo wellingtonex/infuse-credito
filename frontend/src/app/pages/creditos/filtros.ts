@@ -1,4 +1,4 @@
-import { FiltroCobranca } from "./cobranca";
+import { FiltroCredito } from "./credito";
 
 export const filtroVazio = {
   nome: "",
@@ -8,7 +8,7 @@ export const filtroVazio = {
   placeholder: "Busca",
 };
 
-export const todosFiltros: FiltroCobranca[] = [
+export const todosFiltros: FiltroCredito[] = [
   {
     nome: "numeroNfse",
     label: "Número NFSE",

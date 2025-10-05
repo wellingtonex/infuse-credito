@@ -8,13 +8,12 @@ import { MatIconModule } from "@angular/material/icon";
 import { MatCheckboxModule } from "@angular/material/checkbox";
 import { BoleanPipe } from "../../../../compartilhados/bolean.pipe";
 
-import { CreditoPage } from "../../cobranca";
+import { CreditoPage } from "../../credito";
 import { DataTableEvent } from "../../../../compartilhados/datatable-event";
 import { MatSelectModule } from "@angular/material/select";
 
-const COLUMN_SELECT = "select";
 @Component({
-  selector: "app-datatable-cobranca",
+  selector: "app-datatable-credito",
   standalone: true,
   imports: [
     CommonModule,
@@ -29,10 +28,10 @@ const COLUMN_SELECT = "select";
     MatCheckboxModule,
     MatSelectModule,
   ],
-  templateUrl: "./datatable-cobranca.component.html",
-  styleUrl: "./datatable-cobranca.component.scss",
+  templateUrl: "./datatable-credito.component.html",
+  styleUrl: "./datatable-credito.component.scss",
 })
-export class DatatableCobrancaComponent {
+export class DatatableCreditoComponent {
   creditoPage = input.required<CreditoPage>();
   refresh = output<DataTableEvent>();
 

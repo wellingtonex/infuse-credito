@@ -2,24 +2,19 @@ import { Paginacao } from "../../compartilhados/paginacao";
 import { Injectable } from "@angular/core";
 import { environment } from "../../../environments/environment";
 import { HttpClient, HttpParams } from "@angular/common/http";
-import {
-  CreditoPage,
-  FiltroCobrancaRequest,
-  StatusCobrancaEnum,
-} from "./cobranca";
+import { CreditoPage, FiltroCreditoRequest } from "./credito";
 import { Observable, throwError } from "rxjs";
-import moment from "moment";
 
 @Injectable({
   providedIn: "root",
 })
-export class CobrancaService {
+export class CreditoService {
   private readonly apiUrl = environment.apiUrl;
 
   constructor(private http: HttpClient) {}
 
   listarDebitos(
-    filtro: FiltroCobrancaRequest,
+    filtro: FiltroCreditoRequest,
     paginacao: Paginacao
   ): Observable<CreditoPage> {
     let params = new HttpParams()

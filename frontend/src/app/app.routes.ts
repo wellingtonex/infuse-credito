@@ -1,11 +1,11 @@
 import { Routes } from "@angular/router";
-import { CreditoComponent } from "./pages/cobrancas/todos/credito.component";
+import { CreditoConstituidoComponent } from "./pages/creditos/constituidos/credito-constituido.component";
 
 export const routes: Routes = [
   {
     path: "creditos-constituidos",
     pathMatch: "full",
-    component: CreditoComponent,
+    component: CreditoConstituidoComponent,
     data: {
       title: "Creditos constituídos",
       breadcrumb: "Creditos constituídos",
@@ -14,6 +14,6 @@ export const routes: Routes = [
   {
     path: "",
     pathMatch: "full",
-    redirectTo: "cobrcreditos-constituidos",
+    redirectTo: "creditos-constituidos",
   },
 ];
