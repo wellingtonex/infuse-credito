@@ -1,13 +1,12 @@
 package com.infuse.credito.core.usecase;
 
-import com.infuse.credito.core.domain.CreditoLog;
 import com.infuse.credito.core.domain.Credito;
+import com.infuse.credito.core.domain.CreditoLog;
 import com.infuse.credito.core.domain.FiltroCredito;
 import com.infuse.credito.core.domain.Paginacao;
 import com.infuse.credito.core.gateway.CreditoGateway;
 import com.infuse.credito.core.gateway.LogGateway;
 import lombok.RequiredArgsConstructor;
-import org.springframework.cloud.stream.function.StreamBridge;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 
