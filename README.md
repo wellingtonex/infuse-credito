@@ -8,6 +8,7 @@ O projeto utiliza **Docker Compose** para orquestrar seus serviços — incluind
 ## 🚀 Tecnologias Utilizadas
 
 - **Java 21** + **Spring Boot 3**
+- **SGDB Postgres**
 - **REST API** documentada com **Swagger**
 - **Angular** (Frontend)
 - **Apache Kafka** (Mensageria)
@@ -31,7 +32,7 @@ Ao executar o `docker compose up` na raiz do projeto, serão inicializados os se
 
 ## 🧠 Funcionalidades Principais
 
-- Exposição de endpoints REST para operações de crédito.
+- Exposição de endpoints REST para consultas de créditos.
 - Emissão de logs de consultas enviadas para um **tópico Kafka** (`consulta-credito-log`).
 - Visualização dos logs diretamente no **Kafka UI**.
 
